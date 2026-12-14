@@ -62,3 +62,11 @@ In a configuration file, the `"*"` context is the base context for everything co
 In a recipe, if there is an initial context, it is applied to the file context to become the recipe context. (`[recipe, cfg]`)
 
 In a step, if there is a context, it is applied to the recipe context to become the step context.  (`[tmpl, recipe, cfg]`)  If the step is an embedded recipe, the step context is applied to each step in the embedded recipe.
+
+
+## Debugging
+
+If a script fails and the box doesn't come up, you can inspect the output with:
+```bash
+aws ec2 get-console-output --instance-id <instance-id> --latest --output text
+```
